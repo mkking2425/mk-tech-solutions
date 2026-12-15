@@ -904,3 +904,120 @@ a.whatsapp-float span {
         height: 25px;
     }
 }
+
+/* Pricing Section */
+.pricing-section {
+    background: #090b10;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 30px 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-light);
+}
+
+.pricing-featured {
+    border-color: var(--accent-light);
+    background: linear-gradient(
+        160deg,
+        #21131a,
+        #11151d 65%
+    );
+}
+
+.pricing-badge {
+    align-self: flex-start;
+    margin-bottom: 16px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.pricing-card h3 {
+    margin-top: 15px;
+    font-size: 21px;
+}
+
+.pricing-featured h3 {
+    margin-top: 0;
+}
+
+.pricing-description {
+    margin-top: 8px;
+    min-height: 50px;
+    font-size: 13px;
+}
+
+.price {
+    margin-top: 20px;
+    color: white;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.price-note {
+    font-size: 12px;
+}
+
+.pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    color: #e4e7ef;
+    font-size: 13px;
+}
+
+.pricing-button {
+    width: 100%;
+    margin-top: auto;
+    text-align: center;
+}
+
+.pricing-disclaimer {
+    margin-top: 25px;
+    font-size: 12px;
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        padding: 25px 22px;
+    }
+}
+
