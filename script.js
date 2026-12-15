@@ -62,6 +62,12 @@ contactForm.addEventListener("submit", function (event) {
     formMessage.textContent =
         "Opening your email app to prepare the enquiry...";
 
-    window.location.href =
-        "mailto:?subject=" + subject + "&body=" + body;
+    
+const companyEmail = "mk.king.2425@gmail.com";
+
+window.location.href =
+    "mailto:" + companyEmail +
+    "?subject=" + subject +
+    "&body=" + body;
+
 });
