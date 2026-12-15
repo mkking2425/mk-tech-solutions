@@ -1021,3 +1021,44 @@ a.whatsapp-float span {
     }
 }
 
+/* Pricing and Contact Form Improvements */
+
+/* Keep the contact section visible after scrolling */
+#contact {
+    scroll-margin-top: 100px;
+}
+
+/* Highlight the selected package field */
+#service:focus {
+    border-color: var(--accent-light);
+    box-shadow: 0 0 0 2px rgba(240, 91, 112, 0.12);
+}
+
+/* Make disabled submit button clear while sending */
+.form-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Improve pricing buttons on smaller screens */
+.pricing-button {
+    min-height: 46px;
+}
+
+/* Prevent pricing cards from overflowing */
+.pricing-card,
+.contact-form {
+    min-width: 0;
+}
+
+@media (max-width: 650px) {
+    #contact {
+        scroll-margin-top: 75px;
+    }
+
+    a.whatsapp-float {
+        max-width: calc(100vw - 24px);
+    }
+}
+
