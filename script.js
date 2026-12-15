@@ -36,28 +36,59 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
-// 3. Pricing package selection and contact form navigation
-const pricingButtons = document.querySelectorAll(".pricing-button");
-const serviceField = document.getElementById("service");
-const contactSection = document.getElementById("contact");
 
-pricingButtons.forEach(function (button) {
+/* 3. Pricing Package Selection */
+
+document.querySelectorAll(".pricing-button").forEach(function (button) {
     button.addEventListener("click", function (event) {
-        const selectedPlan = button.getAttribute("data-plan");
+        const card = button.closest(".pricing-card");
+        const serviceField = document.getElementById("service");
+        const contactSection = document.getElementById("contact");
 
-        if (selectedPlan && serviceField) {
-            const matchingOption = Array.from(
-                serviceField.options
-            ).find(function (option) {
-                return option.value === selectedPlan;
+        // Get the package name from the button or its pricing card
+        const planFromButton = button.getAttribute("data-plan");
+        const planHeading = card
+            ? card.querySelector("h3")
+            : null;
+
+        const selectedPlan = (
+            planFromButton ||
+            (planHeading ? planHeading.textContent : "")
+        ).trim();
+
+        if (serviceField && selectedPlan) {
+            const options = Array.from(serviceField.options);
+
+            // Match either the option value or its visible text
+            const matchingOption = options.find(function (option) {
+                return (
+                    option.value.trim().toLowerCase() ===
+                        selectedPlan.toLowerCase() ||
+                    option.textContent.trim().toLowerCase() ===
+                        selectedPlan.toLowerCase()
+                );
             });
 
             if (matchingOption) {
-                serviceField.value = selectedPlan;
+                serviceField.value = matchingOption.value;
+                serviceField.dispatchEvent(
+                    new Event("change", { bubbles: true })
+                );
+                console.log("Selected package:", matchingOption.value);
+            } else {
+                console.warn(
+                    "Package not found in contact dropdown:",
+                    selectedPlan,
+                    options.map(function (option) {
+                        return {
+                            value: option.value,
+                            text: option.textContent.trim()
+                        };
+                    })
+                );
             }
         }
 
-        // Scroll to the contact form
         if (contactSection) {
             event.preventDefault();
 
@@ -68,7 +99,6 @@ pricingButtons.forEach(function (button) {
         }
     });
 });
-
 // 4. EmailJS contact form
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
