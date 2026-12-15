@@ -10,14 +10,14 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <!-- Load EmailJS before the website JavaScript -->
+    <!-- EmailJS library -->
     <script
         src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
         defer
         onerror="this.onerror=null;this.src='https://unpkg.com/@emailjs/browser@4/dist/email.min.js';">
     </script>
 
-    <!-- Load website JavaScript only once -->
+    <!-- Website JavaScript: load only once -->
     <script src="script.js" defer></script>
 </head>
 
@@ -43,6 +43,7 @@
         <a href="#home">Home</a>
         <a href="#about">About</a>
         <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
         <a href="#projects">Projects</a>
         <a href="#contact" class="nav-cta">Let's Talk ↗</a>
     </nav>
@@ -208,110 +209,124 @@
         </div>
     </section>
 
-<!-- Pricing Section -->
-<section class="section pricing-section" id="pricing">
-    <div class="section-heading">
-        <span class="eyebrow">03 / OUR PRICING</span>
-        <h2>
-            Simple plans.<br>
-            <span class="gradient-text">Clear pricing.</span>
-        </h2>
-        <p>
-            Choose a package that suits your business.
-            Contact us for a custom quote.
+    <!-- Pricing -->
+    <section class="section pricing-section" id="pricing">
+        <div class="section-heading">
+            <span class="eyebrow">03 / OUR PRICING</span>
+
+            <h2>
+                Simple plans.<br>
+                <span class="gradient-text">Clear pricing.</span>
+            </h2>
+
+            <p>
+                Choose a package that suits your business.
+                Contact us for a custom quote.
+            </p>
+        </div>
+
+        <div class="pricing-grid">
+
+            <!-- Starter Package -->
+            <article class="pricing-card">
+                <span class="service-number">STARTER</span>
+
+                <h3>Starter Website</h3>
+
+                <p class="pricing-description">
+                    Ideal for individuals and small businesses.
+                </p>
+
+                <div class="price">₹1,999</div>
+                <p class="price-note">Starting price</p>
+
+                <ul class="pricing-features">
+                    <li>✓ Single-page website</li>
+                    <li>✓ Mobile-friendly design</li>
+                    <li>✓ Business contact details</li>
+                    <li>✓ WhatsApp contact button</li>
+                    <li>✓ Basic deployment assistance</li>
+                </ul>
+
+                <a
+                    href="#contact"
+                    class="btn btn-secondary pricing-button"
+                    data-plan="Starter Website">
+                    Choose Starter
+                </a>
+            </article>
+
+            <!-- Professional Package -->
+            <article class="pricing-card pricing-featured">
+                <span class="pricing-badge">POPULAR CHOICE</span>
+
+                <h3>Professional Website</h3>
+
+                <p class="pricing-description">
+                    For businesses ready to grow online.
+                </p>
+
+                <div class="price">₹4,999</div>
+                <p class="price-note">Starting price</p>
+
+                <ul class="pricing-features">
+                    <li>✓ Up to 5 pages</li>
+                    <li>✓ Professional responsive design</li>
+                    <li>✓ Contact form with email integration</li>
+                    <li>✓ WhatsApp integration</li>
+                    <li>✓ Basic SEO setup</li>
+                </ul>
+
+                <a
+                    href="#contact"
+                    class="btn btn-primary pricing-button"
+                    data-plan="Professional Website">
+                    Choose Professional
+                </a>
+            </article>
+
+            <!-- Custom Package -->
+            <article class="pricing-card">
+                <span class="service-number">CUSTOM</span>
+
+                <h3>Custom Website</h3>
+
+                <p class="pricing-description">
+                    Built around your project requirements.
+                </p>
+
+                <div class="price">Let's Talk</div>
+                <p class="price-note">Custom quotation</p>
+
+                <ul class="pricing-features">
+                    <li>✓ Custom design</li>
+                    <li>✓ Special features</li>
+                    <li>✓ Web tools and applications</li>
+                    <li>✓ Project-based development</li>
+                    <li>✓ Quote based on requirements</li>
+                </ul>
+
+                <a
+                    href="#contact"
+                    class="btn btn-secondary pricing-button"
+                    data-plan="Custom Website">
+                    Request a Quote
+                </a>
+            </article>
+
+        </div>
+
+        <p class="pricing-disclaimer">
+            Prices are starting estimates. Domain, paid hosting,
+            maintenance and third-party charges are extra unless
+            included in the agreed quotation.
         </p>
-    </div>
-
-    <div class="pricing-grid">
-
-        <article class="pricing-card">
-            <span class="service-number">STARTER</span>
-            <h3>Starter Website</h3>
-            <p class="pricing-description">
-                Ideal for individuals and small businesses.
-            </p>
-
-            <div class="price">₹1,999</div>
-            <p class="price-note">Starting price</p>
-
-            <ul class="pricing-features">
-                <li>✓ Single-page website</li>
-                <li>✓ Mobile-friendly design</li>
-                <li>✓ Business contact details</li>
-                <li>✓ WhatsApp contact button</li>
-                <li>✓ Basic deployment assistance</li>
-            </ul>
-
-            <a href="#contact"
-               class="btn btn-secondary pricing-button"
-               data-plan="Starter Website">
-                Choose Starter
-            </a>
-        </article>
-
-        <article class="pricing-card pricing-featured">
-            <span class="pricing-badge">POPULAR CHOICE</span>
-            <h3>Professional Website</h3>
-            <p class="pricing-description">
-                For businesses ready to grow online.
-            </p>
-
-            <div class="price">₹4,999</div>
-            <p class="price-note">Starting price</p>
-
-            <ul class="pricing-features">
-                <li>✓ Up to 5 pages</li>
-                <li>✓ Professional responsive design</li>
-                <li>✓ Contact form with email integration</li>
-                <li>✓ WhatsApp integration</li>
-                <li>✓ Basic SEO setup</li>
-            </ul>
-
-            <a href="#contact"
-               class="btn btn-primary pricing-button"
-               data-plan="Professional Website">
-                Choose Professional
-            </a>
-        </article>
-
-        <article class="pricing-card">
-            <span class="service-number">CUSTOM</span>
-            <h3>Custom Website</h3>
-            <p class="pricing-description">
-                Built around your project requirements.
-            </p>
-
-            <div class="price">Let's Talk</div>
-            <p class="price-note">Custom quotation</p>
-
-            <ul class="pricing-features">
-                <li>✓ Custom design</li>
-                <li>✓ Special features</li>
-                <li>✓ Web tools and applications</li>
-                <li>✓ Project-based development</li>
-                <li>✓ Quote based on requirements</li>
-            </ul>
-
-            <a href="#contact"
-               class="btn btn-secondary pricing-button"
-               data-plan="Custom Website">
-                Request a Quote
-            </a>
-        </article>
-
-    </div>
-
-    <p class="pricing-disclaimer">
-        Prices are starting estimates. Domain, paid hosting,
-        maintenance and third-party charges are extra unless
-        included in the agreed quotation.
-    </p>
-</section>
+    </section>
 
     <!-- Projects -->
     <section class="section projects-section" id="projects">
         <div class="section-heading">
-            <span class="eyebrow">03 / SELECTED WORK</span>
+            <span class="eyebrow">04 / SELECTED WORK</span>
 
             <h2>
                 Ideas taking <span class="gradient-text">shape.</span>
@@ -323,13 +338,16 @@
         </div>
 
         <div class="project-grid">
+
             <article class="project-card">
                 <div class="project-art book-art">
                     <div class="mock-browser">
                         <div class="browser-dots">● ● ●</div>
+
                         <div class="book-illustration">
                             BOOK<span>NEST</span>
                         </div>
+
                         <div class="book-lines"></div>
                     </div>
 
@@ -377,6 +395,7 @@
                     <span>Web Design</span>
                 </div>
             </article>
+
         </div>
 
         <p class="project-disclaimer">
@@ -389,7 +408,7 @@
         <div class="contact-grid">
 
             <div class="contact-copy">
-                <span class="eyebrow">04 / GET IN TOUCH</span>
+                <span class="eyebrow">05 / GET IN TOUCH</span>
 
                 <h2>
                     Have a project<br>
@@ -443,10 +462,14 @@
                     autocomplete="email"
                     required>
 
-                <label for="service">What do you need?</label>
+                <!-- Package selection connected to pricing buttons -->
+                <label for="service">Choose a package or service</label>
                 <select id="service" name="service" required>
-                    <option value="">Choose a service</option>
-                    <option value="Business Website">Business Website</option>
+                    <option value="">Choose a package or service</option>
+                    <option value="Starter Website">Starter Website - ₹1,999</option>
+                    <option value="Professional Website">Professional Website - ₹4,999</option>
+                    <option value="Custom Website">Custom Website - Custom Quote</option>
+                    <option value="Business Website">Other Business Website</option>
                     <option value="Portfolio Website">Portfolio Website</option>
                     <option value="Web Application">Web Application</option>
                     <option value="Other Project">Other Project</option>
