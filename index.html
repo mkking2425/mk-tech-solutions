@@ -528,47 +528,41 @@
     <span>Chat with us</span>
 </a>
 
-<!-- Direct package selection handler -->
+<!-- Package Selection -->
 <script>
-function selectPackage(event, button) {
+window.selectPackage = function (event, button) {
     event.preventDefault();
 
     const serviceField = document.getElementById("service");
-    const contactSection = document.getElementById("contact");
-    const selectedPlan = button.getAttribute("data-plan");
+    const selectedPlan = button.dataset.plan;
 
-    if (!serviceField || !contactSection || !selectedPlan) {
-        console.error("Package selection elements could not be found.");
+    if (!serviceField || !selectedPlan) {
+        alert("Package selection failed. Please refresh the page.");
         return false;
     }
 
-    const matchingOption = Array.from(serviceField.options).find(
-        function (option) {
-            return option.value.trim() === selectedPlan.trim();
-        }
+    const optionExists = Array.from(serviceField.options).some(
+        option => option.value === selectedPlan
     );
 
-    if (matchingOption) {
-        serviceField.value = matchingOption.value;
-
-        // Notify the form that the selected package has changed.
-        serviceField.dispatchEvent(
-            new Event("change", { bubbles: true })
-        );
-
-        console.log("Package selected:", matchingOption.value);
-    } else {
-        console.error("Package option not found:", selectedPlan);
+    if (!optionExists) {
+        alert("Package not found: " + selectedPlan);
         return false;
     }
 
-    contactSection.scrollIntoView({
+    serviceField.value = selectedPlan;
+
+    serviceField.dispatchEvent(
+        new Event("change", { bubbles: true })
+    );
+
+    document.getElementById("contact").scrollIntoView({
         behavior: "smooth",
         block: "start"
     });
 
     return false;
-}
+};
 </script>
 
 </body>
