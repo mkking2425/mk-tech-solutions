@@ -1,5 +1,5 @@
 
-// MK Tech Solutions - Website JavaScript
+/* MK Tech Solutions - Website JavaScript */
 
 // 1. Mobile navigation menu
 const menuToggle = document.getElementById("menuToggle");
@@ -18,10 +18,10 @@ if (menuToggle && navLinks) {
         menuToggle.textContent = isOpen ? "✕" : "☰";
     });
 
-    // Close menu after selecting a navigation link
     navLinks.querySelectorAll("a").forEach(function (link) {
         link.addEventListener("click", function () {
             navLinks.classList.remove("open");
+
             menuToggle.setAttribute("aria-expanded", "false");
             menuToggle.setAttribute("aria-label", "Open navigation");
             menuToggle.textContent = "☰";
@@ -36,63 +36,96 @@ if (yearElement) {
     yearElement.textContent = new Date().getFullYear();
 }
 
-// 3. Contact form: prepare an email draft
+// 3. EmailJS contact form
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
-
-// Company email address
 const companyEmail = "mk.king.2425@gmail.com";
 
+const EMAILJS_SERVICE_ID = "service_xg6o314";
+const EMAILJS_TEMPLATE_ID = "template_mg9x2oh";
+const EMAILJS_PUBLIC_KEY = "MyIHzsQwtepj_UVL5";
+
 if (contactForm && formMessage) {
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
-        // Check required fields
         if (!contactForm.checkValidity()) {
             contactForm.reportValidity();
             return;
         }
 
-        const customerName =
-            document.getElementById("name").value.trim();
+        if (!window.emailjs) {
+            formMessage.textContent =
+                "Email service could not load. Please refresh and try again.";
+            return;
+        }
 
-        const customerEmail =
-            document.getElementById("email").value.trim();
+        const nameField = document.getElementById("name");
+        const emailField = document.getElementById("email");
+        const serviceField = document.getElementById("service");
+        const messageField = document.getElementById("message");
+        const submitButton = contactForm.querySelector(
+            'button[type="submit"], input[type="submit"]'
+        );
 
-        const selectedService =
-            document.getElementById("service").value;
+        if (
+            !nameField ||
+            !emailField ||
+            !serviceField ||
+            !messageField
+        ) {
+            formMessage.textContent =
+                "Form fields are missing. Please check the website setup.";
+            return;
+        }
 
-        const projectDetails =
-            document.getElementById("message").value.trim();
+        const customerName = nameField.value.trim();
+        const customerEmail = emailField.value.trim();
+        const selectedService = serviceField.value;
+        const projectDetails = messageField.value.trim();
 
-        // Prepare the enquiry email
-        const subject = "New Project Enquiry - MK Tech Solutions";
+        const templateParams = {
+            customer_name: customerName,
+            customer_email: customerEmail,
+            service: selectedService,
+            project_details: projectDetails,
+            to_email: companyEmail,
+            title: "New Project Enquiry - MK Tech Solutions"
+        };
 
-        const body = [
-            "Hello MK Tech Solutions,",
-            "",
-            "I would like to enquire about your services.",
-            "",
-            "Customer Name: " + customerName,
-            "Customer Email: " + customerEmail,
-            "Service Required: " + selectedService,
-            "",
-            "Project Details:",
-            projectDetails,
-            "",
-            "Sent through the MK Tech Solutions website."
-        ].join("\n");
+        const originalButtonText = submitButton
+            ? submitButton.textContent
+            : "";
 
-        // Encode the email content
-        const mailtoLink =
-            "mailto:" + companyEmail +
-            "?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(body);
+        if (submitButton) {
+            submitButton.disabled = true;
+            submitButton.textContent = "Sending...";
+        }
 
-        formMessage.textContent =
-            "Opening your email app. Please review the enquiry and press Send.";
+        formMessage.textContent = "Sending your enquiry...";
 
-        // Open the user's configured email application
-        window.location.href = mailtoLink;
+        try {
+            await window.emailjs.send(
+                EMAILJS_SERVICE_ID,
+                EMAILJS_TEMPLATE_ID,
+                templateParams,
+                { publicKey: EMAILJS_PUBLIC_KEY }
+            );
+
+            formMessage.textContent =
+                "Thank you! Your enquiry was sent successfully.";
+
+            contactForm.reset();
+        } catch (error) {
+            console.error("EmailJS error:", error);
+
+            formMessage.textContent =
+                "Sorry, your enquiry could not be sent. Please try again later.";
+        } finally {
+            if (submitButton) {
+                submitButton.disabled = false;
+                submitButton.textContent = originalButtonText;
+            }
+        }
     });
 }
