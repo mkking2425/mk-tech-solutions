@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mkking2425.github.io/mk-tech-solutions/sitemap.xml
